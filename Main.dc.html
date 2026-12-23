@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Кристалл, клининг в Набережных Челнах</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&amp;family=Montserrat:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#17709F}
+a:hover{color:#0C2F4E}
+a:focus-visible,button:focus-visible{outline:3px solid #0C2F4E;outline-offset:3px}
+.dark a:focus-visible{outline-color:#8ADCE8}
+.nav a{color:#0C2F4E;text-decoration:none;padding:12px 0}
+.nav .call{padding:0 30px 0 20px}
+.nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.cta{transition:background-color .2s}
+.cta:hover{background-color:#FFE680 !important;color:#0C2F4E}
+.fold-a{clip-path:polygon(0 0,100% 10%,100% 100%,0 90%)}
+.fold-b{clip-path:polygon(0 10%,100% 0,100% 90%,0 100%)}
+.step-a{clip-path:polygon(0 0,100% 40px,100% 100%,0 calc(100% - 40px))}
+.step-b{clip-path:polygon(0 40px,100% 0,100% calc(100% - 40px),0 100%)}
+.dot{transition:opacity .25s,transform .25s}
+@media (prefers-reduced-motion:reduce){.dot,.cta{transition:none}}
+@container page (max-width:899px){
+.nav-links{display:none !important}
+.room-in{grid-template-columns:minmax(0,1fr) !important;grid-template-areas:'head' 'pic' 'list' !important;grid-template-rows:none !important}
+.room-pic{margin-inline:calc(-1*clamp(20px,5cqi,72px)) !important}
+.contact-pic{position:relative !important;width:100% !important;height:auto !important;aspect-ratio:1/.86;-webkit-mask-image:linear-gradient(#000 74%,transparent) !important;mask-image:linear-gradient(#000 74%,transparent) !important}
+.contact-in{padding-top:0 !important;margin-top:-11cqi}
+}
+@container page (max-width:719px){
+.logo{width:clamp(118px,35cqi,140px) !important}
+.nav{gap:12px !important}
+.num{display:none}
+.say{display:inline !important}
+.hero h1{font-size:clamp(36px,11.2cqi,42px) !important}
+.room-h{font-size:clamp(26px,8.8cqi,32px) !important}
+.hero-text{padding-top:20px !important;padding-bottom:30px !important;min-height:716px !important}
+.hero-cta{margin-top:auto !important;width:100%}
+.hero-cta .cta{flex:1 1 auto;justify-content:center}
+.jobs{gap:0 !important;margin-inline:-20px !important;margin-bottom:-64px !important}
+.job{padding:0 20px 38px;margin-top:-7.5cqi}
+.job:first-child{margin-top:0}
+.job:last-child{padding-bottom:calc(3.2cqi + 52px);margin-bottom:-3.2cqi}
+.job:nth-child(odd){background:linear-gradient(transparent 7.5cqi,#E3F3FA 7.5cqi)}
+.job:nth-child(even){background:linear-gradient(transparent 7.5cqi,#FFFFFF 7.5cqi)}
+.job img{width:100cqi !important;margin-inline:-20px !important;max-width:none !important}
+.steps{gap:0 !important;margin-inline:-20px}
+.step-a,.step-b{min-height:0 !important;padding:52px 20px 56px !important}
+.step-a{clip-path:polygon(0 0,100% 26px,100% calc(100% - 26px),0 100%)}
+.step-b{clip-path:polygon(0 26px,100% 0,100% 100%,0 calc(100% - 26px))}
+.step-a+.step-b,.step-b+.step-a{margin-top:-18px}
+.card{grid-template-columns:minmax(0,1fr) !important}
+.dot{width:26px !important;height:26px !important;font-size:13px !important}
+}
+</style>
+</helmet>
+<div class="page" style="container-type: inline-size; container-name: page; width: 100%; overflow: clip; background: #FFFFFF; color: #0C2F4E; font-family: 'Golos Text', 'Segoe UI', Arial, sans-serif; font-size: 17px; line-height: 1.5">
+
+<header ref="{{ setHero }}" class="hero" onPointerMove="{{ wipe }}" onPointerDown="{{ wipe }}" onPointerLeave="{{ rest }}" onPointerCancel="{{ rest }}" style="position: relative; isolation: isolate; overflow: hidden; background: #DCEFF7; touch-action: pan-y; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3.2cqi), 50% 100%, 0 calc(100% - 3.2cqi))">
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><img src="./assets/5e78b0008f750dab6828a624e8d167b8.webp" alt="Чистое окно с видом на город, на подоконнике три стеклянных кристалла из логотипа" draggable="false" style="position: absolute; inset: 0; z-index: -4; width: 100%; height: 100%; object-fit: cover; object-position: 100% 100%"></sc-if>
+<sc-if value="{{ tall }}" hint-placeholder-val="{{ false }}"><img src="./assets/945b200a0d69dc4cb433eaecf752dde0.webp" alt="Чистое окно с видом на город, на подоконнике три стеклянных кристалла из логотипа" draggable="false" style="position: absolute; inset: 0; z-index: -4; width: 100%; height: 100%; object-fit: cover; object-position: 100% 100%"></sc-if>
+<canvas ref="{{ setGlass }}" aria-hidden="true" style="position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%"></canvas>
+<img ref="{{ setTool }}" src="./assets/d8412b65e2017d0060df26f334db39f8.webp" alt="" draggable="false" style="position: absolute; left: 0; top: 0; z-index: -2; width: 0; max-width: none; pointer-events: none">
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><img src="./assets/164f03daa83f13f684bec92c2ab48016.webp" alt="" draggable="false" style="position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 100% 100%; pointer-events: none"></sc-if>
+<sc-if value="{{ tall }}" hint-placeholder-val="{{ false }}"><img src="./assets/1cd6b8266c3071eb19d3c647289abd38.webp" alt="" draggable="false" style="position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 100% 100%; pointer-events: none"></sc-if>
+<div class="hero-text" style="box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; min-height: clamp(760px, 62cqi, 1060px); max-width: 1384px; margin: 0 auto; padding: 32px clamp(20px, 5cqi, 72px) 64px">
+<div class="nav" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; width: 100%">
+<img class="logo" src="./assets/eb84384de3258d97eae2b02e2f43f1e2.svg" alt="Кристалл. Клининг, НЧ" draggable="false" style="display: block; width: clamp(136px, 13cqi, 190px); height: auto">
+<div style="display: flex; align-items: center; gap: 32px; font-weight: 500">
+<nav class="nav-links" aria-label="Разделы" style="display: flex; gap: 28px">
+<a href="#uslugi">Что убираем</a>
+<a href="#vidy">Виды уборки</a>
+<a href="#poryadok">Как проходит</a>
+</nav>
+<a class="call" href="#kontakty" style="display: inline-flex; align-items: center; box-sizing: border-box; min-height: 48px; padding: 0 30px 0 20px; background-color: #FFFFFF; font-family: Montserrat, 'Segoe UI', Arial, sans-serif; font-weight: 600; font-size: 18px; white-space: nowrap; clip-path: polygon(0 0, 100% 0, calc(100% - 13px) 100%, 0 100%)"><span class="num">[ТЕЛЕФОН]</span><span class="say" style="display: none">Позвонить</span></a>
+</div>
+</div>
+<h1 style="margin: clamp(26px, 4.2cqi, 68px) 0 0; font-family: Montserrat, 'Segoe UI', Arial, sans-serif; font-weight: 600; font-size: clamp(41px, 6.8cqi, 98px); line-height: 1; letter-spacing: -0.03em">Отмоем до<br>прозрачности</h1>
+<p style="margin: clamp(14px, 1.8cqi, 26px) 0 0; max-width: 23em; font-size: clamp(18px, 1.65cqi, 23px); line-height: 1.4; font-weight: 500">Уборка квартир, домов и офисов в&nbsp;Набережных&nbsp;Челнах</p>
+<p class="hint" style="margin: 8px 0 0; font-size: 16px">Проведите по стеклу, проверьте сами</p>
+<div class="hero-cta" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: clamp(20px, 2.4cqi, 36px)">
+<a class="cta" href="#kontakty" style="display: inline-flex; align-items: center; box-sizing: border-box; min-height: 58px; padding: 0 44px 0 28px; background-color: #FFD94F; color: #0C2F4E; font-family: Montserrat, 'Segoe UI', Arial, sans-serif; font-weight: 600; font-size: 18px; text-decoration: none; clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%)">Узнать стоимость</a>
+</div>
+</div>
+</header>
+
+<section id="uslugi" style="position: relative; isolation: isolate; overflow: clip; padding: clamp(48px, 6cqi, 88px) clamp(20px, 5cqi, 72px) clamp(64px, 8cqi, 120px)">
+<div style="position: relative; max-width: 1240px; margin: 0 auto">
+<svg class="gem" aria-hidden="true" viewBox="351.9 300 255 238" style="position: absolute; left: -8.06%; top: calc(-1 * clamp(48px, 6cqi, 88px)); z-index: -1; width: 116.13%; height: auto; overflow: visible"><path fill="#F0F9FC" d="M448.25 406.05L480.15 461.4L489.45 512.05L434.8 445.45Z"></path><path fill="#E4F3F9" d="M575.75 406.05L543.85 461.4L534.55 512.05L589.2 445.45Z"></path><path fill="#F3FBFD" d="M388.75 389.05L428.1 437.3L441.05 399.2Z"></path><path fill="#E8F5FA" d="M635.25 389.05L595.9 437.3L582.95 399.2Z"></path><path fill="#E8F5FA" d="M382.4 395.35L380.85 448.95L421.15 442.9Z"></path><path fill="#DBEEF7" d="M641.6 395.35L643.15 448.95L602.85 442.9Z"></path><path fill="#DFF1F8" d="M384.95 457.15L470.15 537.6L498.85 537.6L427.7 450.9Z"></path><path fill="#D1E9F4" d="M639.05 457.15L553.85 537.6L525.15 537.6L596.3 450.9Z"></path><path fill="#EDF8FC" d="M507.4 306.05L465.55 355.6L507.4 381.45Z"></path><path fill="#E2F2F9" d="M516.6 306.05L558.45 355.6L516.6 381.45Z"></path><path fill="#E4F3F9" d="M463.75 364.95L507.4 391.85L507.4 533.95L489.45 512.05L480.15 461.4Z"></path><path fill="#D8EDF6" d="M560.25 364.95L516.6 391.85L516.6 533.95L534.55 512.05L543.85 461.4Z"></path></svg>
+<h2 style="margin: 0; font-family: Montserrat, 'Segoe UI', Arial, sans-serif; font-weight: 600; font-size: clamp(34px, 4.2cqi, 58px); line-height: 1.05; letter-spacing: -0.02em">Что убираем</h2>
+<p style="margin: 14px 0 0; max-width: 38em; font-size: clamp(18px, 1.5cqi, 21px); text-wrap: pretty">Квартиру после гостей, дом после ремонта, офис перед понедельником.</p>
+<div class="jobs" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: clamp(36px, 4cqi, 56px) 12px; margin-top: clamp(28px, 3.4cqi, 48px)">
+<article class="job" style="display: flex; flex-direction: column; gap: 8px">
+<img class="fold-a" src="./assets/d10cfd51922b737426cfa6a20c33868e.webp" alt="Гостиная с диваном и чистым полом в солнечном свете" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover">
+<h3 style="margin: 10px 0 0; font-family: Montserrat, 'Segoe UI', Arial, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em">Квартиры и дома</h3>
+<p style="margin: 0; max-width: 22em; text-wrap: pretty">Полы, пыль, мебель, кухня и санузел. Разово или по расписанию.</p>
+</article>
+<article class="job" style="display: flex; flex-direction: column; gap: 8px">
+<img class="fold-b" src="./assets/9bfc390189fb8a1bf709a32c2aab3ad2.webp" alt="Кухонная мойка с хромированным смесителем и чистой плиткой" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover">
+<h3 style="margin: 10px 0 0; font-family: Montserrat, 'Segoe UI', Arial, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em">Генеральная уборка</h3>
+<p style="margin: 0; max-width: 22em; text-wrap: pretty">Отмываем жир на кухне и налёт на плитке, сантехнике и смесителях.</p>
+</article>
+<article class="job" style="display: flex; flex-direction: column; gap: 8px">
+<img class="fold-a" src="./assets/5a8e865844502eb171e65f91589b0042.webp" alt="Дощатый пол: слева строительная пыль, по центру вымытая дорожка" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover">
+<h3 style="margin: 10px 0 0; font-family: Montserrat, 'Segoe UI', Arial, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em">После ремонта</h3>
+<p style="margin: 0; max-width: 22em; text-wrap: pretty">Убираем строительную пыль, следы краски, клея и затирки.</p>
+</article>
+<article class="job" style="display: flex; flex-direction: column; gap: 8px">
+<img class="fold-b" src="./assets/d073c623abd688f738033b605c789601.webp" alt="Сгон снимает пену с окна, за стеклом виден город" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover">
+<h3 style="margin: 10px 0 0; font-family: Montserrat, 'Segoe UI', Arial, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em">Окна и балконы</h3>
+<p style="margin: 0; max-width: 22em; text-wrap: pretty">Моем стёкла с двух сторон, рамы, подоконники и сетки.</p>
+</article>
+<article class="job" style="display: flex; flex-direction: column; gap: 8px">
+<img class="fold-a" src="./assets/6531251d5e36a6fb748113598d481cf5.webp" alt="Светлый офис с чистыми столами" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover">
+<h3 style="margin: 10px 0 0; font-family: Montserrat, 'Segoe UI', Arial, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em">Офисы</h3>
+<p style="margin: 0; max-width: 22em; text-wrap: pretty">Рабочие места, переговорные, кухня и санузлы.</p>
+</article>
+<article class="job" style="display: flex; flex-direction: column; gap: 8px">
+<img class="fold-b" src="./assets/976705dc6e1db31ea6d3ffadea30d8cb.webp" alt="Сиденье дивана: пятна и чистая полоса после насадки" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover">
+<h3 style="margin: 10px 0 0; font-family: Montserrat, 'Segoe UI', Arial, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em">Диваны и матрасы</h3>
+<p style="margin: 0; max-width: 22em; text-wrap: pretty">Чистим обивку от пыли, пятен и запахов.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section id="vidy" style="padding: calc(3.2cqi + clamp(48px, 5.5cqi, 84px)) clamp(20px, 5cqi, 72px) calc(3.2cqi + clamp(48px, 5.5cqi, 84px)); background: #D3EBF5; clip-path: polygon(0 0, 50% 3.2cqi, 100% 0, 100% calc(100% - 3.2cqi), 50% 100%, 0 calc(100% - 3.2cqi))">
+<div class="room-in" style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); grid-template-areas: 'head pic' 'list pic'; grid-template-rows: auto 1fr; gap: 26px clamp(24px, 4cqi, 60px); max-width: 1240px; margin: 0 auto">
+<div style="grid-area: head; display: flex; flex-direction: column; gap: 20px">
+<h2 class="room-h" style="margin: 0; font-family: Montserrat, 'Segoe UI', Arial, sans-serif; font-weight: 600; font-size: clamp(32px, 3.3cqi, 46px); line-height: 1.08; letter-spacing: -0.02em">Поддерживающая или генеральная?</h2>
+<p style="margin: 0; text-wrap: pretty">Первая сохраняет порядок. Вторая добирается туда, где пыль копится месяцами. Переключите и сравните.</p>
+<div role="group" aria-label="Вид уборки" style="display: flex; flex-wrap: wrap; gap: 6px">
+<button type="button" onClick="{{ pickKeep }}" aria-pressed="{{ keepOn }}" style="{{ keepStyle }}">Поддерживающая</button>
+<button type="button" onClick="{{ pickDeep }}" aria-pressed="{{ deepOn }}" style="{{ deepStyle }}">Генеральная</button>
+</div>
+</div>
+<div class="room-pic" style="grid-area: pic; align-self: center; position: relative; margin-right: calc(-1 * max(clamp(20px, 5cqi, 72px), (100cqi - 1240px) / 2))">
+<img src="./assets/00869594207b072241b10c773bf5f46e.webp" alt="Светлая гостиная, цифрами отмечены места уборки" style="display: block; width: 100%; height: auto">
+<sc-for list="{{ tasks }}" as="t" hint-placeholder-count="7">
+<span class="dot" aria-hidden="true" style="{{ t.dot }}">{{ t.n }}</span>
+</sc-for>
+</div>
+<ol style="grid-area: list; display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none">
+<sc-for list="{{ tasks }}" as="t" hint-placeholder-count="7">
+<li style="{{ t.row }}"><span aria-hidden="true" style="{{ t.badge }}">{{ t.n }}</span><span>{{ t.text }}</span></li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<section id="poryadok" style="padding: clamp(52px, 6.5cqi, 100px) clamp(20px, 5cqi, 72px) clamp(40px, 5cqi, 72px)">
+<div style="max-width: 1240px; margin: 0 auto">
+<h2 style="margin: 0; font-family: Montserrat, 'Segoe UI', Arial, sans-serif; font-weight: 600; font-size: clamp(34px, 4.2cqi, 58px); line-height: 1.05; letter-spacing: -0.02em">Как проходит уборка</h2>
+<div class="steps" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 10px; margin-top: clamp(28px, 3.4cqi, 48px)">
+<div class="step-a" style="display: flex; flex-direction: column; box-sizing: border-box; min-height: 360px; padding: 76px 28px 72px; background: #BFE6F1; color: #0C2F4E">
+<span style="font-family: Montserrat, 'Segoe UI', Arial, sans-serif; font-weight: 500; font-size: 64px; line-height: 1; letter-spacing: -0.04em">1</span>
+<h3 style="margin: 20px 0 0; font-family: Montserrat, 'Segoe UI', Arial, sans-serif; font-weight: 600; font-size: 21px; line-height: 1.2; letter-spacing: -0.01em">Опишите задачу</h3>
+<p style="margin: 10px 0 0; max-width: 24em; text-wrap: pretty">Что убрать, какая площадь, какой день удобен. Фото ускорит расчёт.</p>
+</div>
+<div class="step-b" style="display: flex; flex-direction: column; box-sizing: border-box; min-height: 360px; padding: 76px 28px 72px; background: #6CCFE1; color: #0C2F4E">
+<span style="font-family: Montserrat, 'Segoe UI', Arial, sans-serif; font-weight: 500; font-size: 64px; line-height: 1; letter-spacing: -0.04em">2</span>
+<h3 style="margin: 20px 0 0; font-family: Montserrat, 'Segoe UI', Arial, sans-serif; font-weight: 600; font-size: 21px; line-height: 1.2; letter-spacing: -0.01em">Узнайте стоимость</h3>
+<p style="margin: 10px 0 0; max-width: 24em; text-wrap: pretty">Называем цену и список работ до начала уборки.</p>
+</div>
+<div class="step-a" style="display: flex; flex-direction: column; box-sizing: border-box; min-height: 360px; padding: 76px 28px 72px; background: #17709F; color: #FFFFFF">
+<span style="font-family: Montserrat, 'Segoe UI', Arial, sans-serif; font-weight: 500; font-size: 64px; line-height: 1; letter-spacing: -0.04em">3</span>
+<h3 style="margin: 20px 0 0; font-family: Montserrat, 'Segoe UI', Arial, sans-serif; font-weight: 600; font-size: 21px; line-height: 1.2; letter-spacing: -0.01em">Приезжаем и моем</h3>
+<p style="margin: 10px 0 0; max-width: 24em; text-wrap: pretty">Инвентарь и средства привозим с собой.</p>
+</div>
+<div class="step-b" style="display: flex; flex-direction: column; box-sizing: border-box; min-height: 360px; padding: 76px 28px 72px; background: #0E4F7D; color: #FFFFFF">
+<span style="font-family: Montserrat, 'Segoe UI', Arial, sans-serif; font-weight: 500; font-size: 64px; line-height: 1; letter-spacing: -0.04em">4</span>
+<h3 style="margin: 20px 0 0; font-family: Montserrat, 'Segoe UI', Arial, sans-serif; font-weight: 600; font-size: 21px; line-height: 1.2; letter-spacing: -0.01em">Примите работу</h3>
+<p style="margin: 10px 0 0; max-width: 24em; text-wrap: pretty">Пройдите по комнатам. Если что-то пропустили, домоем сразу.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="kontakty" class="dark" style="position: relative; isolation: isolate; overflow: hidden; background: #06203B; color: #FFFFFF; clip-path: polygon(0 0, 50% 3.2cqi, 100% 0, 100% 100%, 0 100%)">
+<img class="contact-pic" src="./assets/761fb3a243886d4920646f948c2451df.webp" alt="Три светящихся кристалла из логотипа отражаются в тёмной воде" style="position: absolute; right: 0; top: 0; z-index: -1; width: 62%; height: 100%; object-fit: cover; object-position: 50% 40%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%)">
+<div class="contact-in" style="position: relative; max-width: 1240px; margin: 0 auto; padding: calc(3.2cqi + clamp(56px, 6cqi, 96px)) clamp(20px, 5cqi, 72px) clamp(28px, 3cqi, 44px)">
+<h2 style="margin: 0; max-width: 9em; font-family: Montserrat, 'Segoe UI', Arial, sans-serif; font-weight: 600; font-size: clamp(38px, 5cqi, 70px); line-height: 1.02; letter-spacing: -0.025em">Расскажите, что отмыть</h2>
+<p style="margin: 18px 0 0; max-width: 25em; font-size: clamp(18px, 1.5cqi, 21px); color: #D6EFF8">Для расчёта хватит трёх вещей: площадь, вид уборки и удобный день.</p>
+<div class="card" style="display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: 28px clamp(24px, 3cqi, 44px); align-items: center; box-sizing: border-box; max-width: 640px; margin-top: clamp(30px, 3.6cqi, 52px); padding: clamp(26px, 2.8cqi, 40px); background: #FFFFFF; color: #0C2F4E; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 34px), calc(100% - 34px) 100%, 0 100%)">
+<img src="./assets/eb84384de3258d97eae2b02e2f43f1e2.svg" alt="Кристалл. Клининг, НЧ" style="display: block; width: 100%; max-width: 210px; height: auto">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<a href="#kontakty" style="font-family: Montserrat, 'Segoe UI', Arial, sans-serif; font-weight: 600; font-size: clamp(26px, 2.3cqi, 32px); line-height: 1.2; color: #0C2F4E; text-decoration: none">[ТЕЛЕФОН]</a>
+<div style="display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 18px">
+<span style="color: #46687F">Мессенджер</span><a href="#kontakty">[ССЫЛКА]</a>
+<span style="color: #46687F">Часы работы</span><span>[ЧАСЫ]</span>
+<span style="color: #46687F">Город</span><span>Набережные Челны</span>
+</div>
+</div>
+</div>
+<p style="margin: clamp(56px, 8cqi, 120px) 0 0; font-size: 15px; color: #A9CFE0">Кристалл, клининг в Набережных Челнах. Изображения на странице созданы в 3D.</p>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4430}}'>
+class Component extends DCLogic {
+  state = { phone: null, deep: true };
+
+  // Окно снято в двух кадрах: для узкого и широкого экрана. pane — где кончается стекло, в долях снимка.
+  SHOTS = {
+    tall: { soap: './assets/7fe0e33c6b5520aba364dd2e29c5973a.webp', w: 860, h: 1524, right: 1, bottom: 0.7385 },
+    wide: { soap: './assets/dbb0f048259b5d245be4b0b2d4aadf77.webp', w: 1720, h: 1014, right: 0.9315, bottom: 0.6765, gem: 0.6349 }
+  };
+  // Сгон на снимке: ширина кадра, середина кромки, длина резинки (px снимка).
+  TOOL = { w: 900, x: 450, y: 168, blade: 804 };
+
+  setHero = (el) => { this.heroEl = el; };
+  setGlass = (el) => { this.glassEl = el; };
+  setTool = (el) => { this.toolEl = el; };
+
+  componentDidMount() {
+    this.calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.onCalm = () => { if (this.calm.matches && this.path) this.finish(); };
+    this.calm.addEventListener('change', this.onCalm);
+    this.sizes = new ResizeObserver(() => this.measure());
+    this.sizes.observe(this.heroEl);
+    this.measure();
+  }
+
+  componentWillUnmount() {
+    cancelAnimationFrame(this.raf);
+    this.sizes.disconnect();
+    this.calm.removeEventListener('change', this.onCalm);
+  }
+
+  measure() {
+    const w = this.heroEl.clientWidth, h = this.heroEl.clientHeight;
+    if (!w || !h) return;
+    const phone = w < 720;
+    if (phone !== this.state.phone) this.setState({ phone });
+    const size = w + 'x' + h;
+    if (size === this.size) return;
+    this.size = size;
+    this.prepare(phone ? 'tall' : 'wide', w, h);
+  }
+
+  async prepare(kind, w, h) {
+    const size = this.size, shot = this.SHOTS[kind];
+    this.soaps = this.soaps || {};
+    if (!this.soaps[kind]) this.soaps[kind] = await this.load(shot.soap);
+    if (size !== this.size || !this.glassEl) return;
+    cancelAnimationFrame(this.raf);
+    // Та же посадка, что у object-fit: cover с привязкой к правому нижнему углу.
+    const k = Math.max(w / shot.w, h / shot.h), left = w - shot.w * k, top = h - shot.h * k;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const layer = () => { const c = document.createElement('canvas'); c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); const x = c.getContext('2d'); x.scale(dpr, dpr); return x; };
+    this.glassEl.width = Math.round(w * dpr); this.glassEl.height = Math.round(h * dpr);
+    this.view = { w, h, k, left, top, dpr, soap: this.soaps[kind], shot, gem: left + shot.w * k * (shot.gem || 0), right: left + shot.w * k * shot.right, bottom: top + shot.h * k * shot.bottom };
+    this.film = layer(); this.film.fillRect(0, 0, w, h);
+    this.edge = layer();
+    this.path = this.route(kind); this.at = 0; this.last = null; this.free = false;
+    this.toolEl.style.width = (this.TOOL.w * this.blade / this.TOOL.blade) + 'px';
+    if (this.calm.matches || this.shown) return this.finish();
+    this.pose(this.path[0]); this.paint();
+    const start = performance.now() + 700, time = 3100;
+    const step = (now) => {
+      const t = Math.min(1, Math.max(0, (now - start) / time)), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      this.follow(Math.round(e * (this.path.length - 1))); this.paint();
+      if (t < 1 && !this.free) this.raf = requestAnimationFrame(step); else this.shown = true;
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+
+  async load(src) {
+    try { return await createImageBitmap(await (await fetch(src)).blob()); }
+    catch (e) { const i = new Image(); i.src = src; await i.decode(); return i; }
+  }
+
+  // Путь сгона: змейка в один приём, как моют окна. Ручка смотрит туда, куда тянут.
+  route(kind) {
+    const { w, right, bottom, gem } = this.view, pts = [];
+    const text = this.heroEl.querySelector('.hint').getBoundingClientRect(), box = this.heroEl.getBoundingClientRect();
+    const scale = box.width / w || 1, under = (text.bottom - box.top) / scale;
+    const rows = kind === 'tall' ? 2 : 3, y0 = kind === 'tall' ? Math.min(under + 14, bottom - 130) : 0;
+    const step = (bottom - y0) / (rows - 0.04); this.blade = step * 1.04;
+    const range = document.createRange(); range.selectNodeContents(this.heroEl.querySelector('h1'));
+    const side = (range.getBoundingClientRect().right - box.left) / scale + 22;   // слева чистая полоса не заходит на заголовок
+    const near = kind === 'tall' ? this.blade * 0.72 : Math.min(side + step * 0.4 + this.blade / 2, right - this.blade * 1.3), far = kind === 'tall' ? w - this.blade * 0.72 : right - this.blade * 0.62;
+    const out = kind === 'tall' ? w + this.blade * 0.7 : right - this.blade * 0.02;
+    const row = (i) => y0 + this.blade / 2 + i * step;
+    const line = (x0, x1, y) => { const n = Math.ceil(Math.abs(x1 - x0) / 5); for (let i = 0; i <= n; i++) pts.push([x0 + (x1 - x0) * i / n, y, x1 > x0 ? 0 : Math.PI]); };
+    const turn = (x, y, dir) => { const r = step / 2, n = 40; for (let i = 1; i < n; i++) { const a = Math.PI * i / n; pts.push([x + dir * Math.sin(a) * r * 0.8, y + r - Math.cos(a) * r, dir > 0 ? a : Math.PI - a]); } };
+    line(out, near, row(0)); turn(near, row(0), -1);
+    if (rows === 2) line(near, w * 0.8, row(1));
+    else { line(near, far, row(1)); turn(far, row(1), 1); 
+      // последний проход: сгон останавливается слева от друзы, если там хватает места для ручки
+      const rest = gem - 24, roomy = rest - this.blade * 1.05 > (text.right - box.left) / scale + 40;
+      line(far, roomy ? rest : near + (far - near) * 0.42, row(2)); }
+    return pts;
+  }
+
+  follow(i) { for (; this.at <= i; this.at++) this.pose(this.path[this.at]); }
+
+  finish() { cancelAnimationFrame(this.raf); this.follow(this.path.length - 1); this.paint(); this.shown = true; }
+
+  // Кромка проходит от прошлого положения к новому: снимает пену и оставляет валик по краям.
+  pose([x, y, a]) {
+    const L = this.blade / 2, nx = -Math.sin(a), ny = Math.cos(a);
+    const now = { x, y, a, p: [x + nx * L, y + ny * L], q: [x - nx * L, y - ny * L] }, was = this.last;
+    if (was) {
+      if (Math.cos(a - was.a) < 0) { [was.p, was.q] = [was.q, was.p]; }
+      for (const c of [this.film, this.edge]) {
+        c.globalCompositeOperation = 'destination-out'; c.lineWidth = 1.5; c.lineJoin = 'round';
+        c.beginPath(); c.moveTo(...was.p); c.lineTo(...now.p); c.lineTo(...now.q); c.lineTo(...was.q); c.closePath(); c.fill(); c.stroke();
+      }
+      const e = this.edge; e.globalCompositeOperation = 'source-over';
+      for (const s of ['p', 'q']) {
+        const dx = now[s][0] - was[s][0], dy = now[s][1] - was[s][1], n = Math.ceil(Math.hypot(dx, dy) / 1.7);
+        for (let i = 0; i < n; i++) {
+          const f = Math.random(), r = 0.5 + Math.random() * Math.random() * 2.6, o = (Math.random() - 0.3) * 4, m = s === 'p' ? 1 : -1;
+          e.fillStyle = 'rgba(255,255,255,' + (0.45 + Math.random() * 0.5) + ')';
+          e.beginPath(); e.arc(was[s][0] + dx * f + nx * o * m, was[s][1] + dy * f + ny * o * m, r, 0, 7); e.fill();
+        }
+      }
+    }
+    this.last = now;
+    const k = this.blade / this.TOOL.blade, t = this.toolEl.style;
+    t.transformOrigin = this.TOOL.x * k + 'px ' + this.TOOL.y * k + 'px';
+    t.transform = 'translate(' + (x - this.TOOL.x * k) + 'px,' + (y - this.TOOL.y * k) + 'px) rotate(' + (a - Math.PI / 2) + 'rad)';
+  }
+
+  paint() {
+    const v = this.view, g = this.glassEl.getContext('2d');
+    g.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, v.w, v.h);
+    g.save(); g.beginPath(); g.rect(0, 0, v.right, v.bottom); g.clip();
+    g.drawImage(v.soap, v.left, v.top, v.shot.w * v.k, v.shot.h * v.k);
+    g.globalCompositeOperation = 'destination-in'; g.drawImage(this.film.canvas, 0, 0, v.w, v.h);
+    g.globalCompositeOperation = 'source-over'; g.drawImage(this.edge.canvas, 0, 0, v.w, v.h);
+    g.restore();
+  }
+
+  // Дальше стекло моет посетитель: мышью или пальцем поперёк экрана.
+  wipe = (ev) => {
+    if (!this.view || !this.shown) return;
+    const box = this.heroEl.getBoundingClientRect(), s = box.width / this.view.w || 1;
+    const x = (ev.clientX - box.left) / s, y = (ev.clientY - box.top) / s;
+    if (!this.free || ev.type === 'pointerdown') { this.free = true; this.last = null; this.hand = { x, y, a: this.hand ? this.hand.a : 0 }; return; }
+    const d = Math.hypot(x - this.hand.x, y - this.hand.y);
+    if (d < 3) return;
+    const want = Math.atan2(y - this.hand.y, x - this.hand.x), gap = Math.atan2(Math.sin(want - this.hand.a), Math.cos(want - this.hand.a));
+    const from = this.hand, n = Math.ceil(d / 6), turn = gap * Math.min(1, d / 45);
+    for (let i = 1; i <= n; i++) this.pose([from.x + (x - from.x) * i / n, from.y + (y - from.y) * i / n, from.a + turn * i / n]);
+    this.hand = { x, y, a: from.a + turn };
+    if (!this.queued) { this.queued = true; requestAnimationFrame(() => { this.queued = false; this.paint(); }); }
+  };
+  rest = () => { this.last = null; this.hand = null; this.free = false; };
+
+  renderVals() {
+    const { phone, deep } = this.state;
+    const face = "Montserrat, 'Segoe UI', Arial, sans-serif";
+    const tab = (on) => ({ boxSizing: 'border-box', minHeight: 48, padding: '0 clamp(12px, 4cqi, 18px)', border: 0, cursor: 'pointer', font: '600 clamp(15px, 4.1cqi, 16px) ' + face, whiteSpace: 'nowrap', background: on ? '#0C2F4E' : '#FFFFFF', color: on ? '#FFFFFF' : '#0C2F4E' });
+    const tasks = [
+      { text: 'Полы и ковёр', x: [18.5, 83.7] },
+      { text: 'Столы, полки, подоконники', x: [52.8, 65.6] },
+      { text: 'Диван и кресла: пылесосим обивку', x: [71.3, 60.6] },
+      { text: 'Под мебелью и за ней', x: [67.2, 70.5], more: true },
+      { text: 'Плинтусы и углы', x: [41.6, 64.5], more: true },
+      { text: 'Светильники и выключатели', x: [86.6, 35.5], more: true },
+      { text: 'Оконные рамы', x: [6.1, 38.9], more: true }
+    ].map((t, i) => {
+      const on = deep || !t.more, tone = t.more ? ['#17709F', '#FFFFFF'] : ['#FFFFFF', '#0C2F4E'];
+      const chip = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box', borderRadius: '50%', font: '600 15px ' + face, background: tone[0], color: tone[1] };
+      return {
+        n: i + 1, text: t.text,
+        row: { display: 'grid', gridTemplateColumns: '32px minmax(0, 1fr)', gap: 14, alignItems: 'center', fontWeight: 500, color: on ? '#0C2F4E' : '#46687F', textDecoration: on ? 'none' : 'line-through' },
+        badge: { ...chip, width: 32, height: 32, opacity: on ? 1 : 0.45 },
+        dot: { ...chip, position: 'absolute', left: t.x[0] + '%', top: t.x[1] + '%', width: 34, height: 34, margin: '-17px 0 0 -17px', boxShadow: '0 2px 10px rgba(12,47,78,.35)', opacity: on ? 1 : 0, transform: on ? 'none' : 'scale(.4)' }
+      };
+    });
+    return {
+      wide: !phone, tall: phone === true, setHero: this.setHero, setGlass: this.setGlass, setTool: this.setTool, wipe: this.wipe, rest: this.rest,
+      keepOn: !deep, deepOn: deep, keepStyle: tab(!deep), deepStyle: tab(deep),
+      pickKeep: () => this.setState({ deep: false }), pickDeep: () => this.setState({ deep: true }), tasks
+    };
+  }
+}
+</script>
+</body>
+</html>
